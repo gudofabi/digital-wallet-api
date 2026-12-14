@@ -48,6 +48,7 @@ export async function authMiddleware(
     }
 
     try {
+        // Reload role and status on each request so account changes affect existing tokens.
         const user = await prisma.user.findUnique({
             where: { id: userId },
             select: {

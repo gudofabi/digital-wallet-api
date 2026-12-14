@@ -16,13 +16,15 @@ const repository = new UserRepository();
 const service = new UserService(repository);
 const controller = new UserController(service);
 
+// Every user endpoint requires a valid token and a currently active account.
 router.use(authMiddleware);
 
-// Personal profile
+// Match /me before /:id so it is not treated as a user identifier.
+// Both roles can view and update their own profile; identity comes from the token.
 router.get('/me', controller.me);
 router.patch('/me', controller.updateProfile);
 
-// Administrative endpoints
+// Only administrators can list accounts, inspect another user, or change customer status.
 router.get(
     '/',
     authorize('ADMIN'),
