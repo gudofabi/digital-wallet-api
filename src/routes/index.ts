@@ -1,6 +1,9 @@
 import { Router } from 'express';
 import { prisma } from '../database/prisma.js';
 
+import authRoutes from '../modules/auth/auth.routes.js';
+import { authMiddleware } from '../shared/middleware/auth.middleware.js';
+
 const router = Router();
 
 router.get('/health', (req, res) => {
@@ -25,6 +28,15 @@ router.get('/ready', async (req, res) => {
             database: 'disconnected',
         });
     }
+});
+
+router.use('/auth', authRoutes);
+
+router.get('/protected', authMiddleware, (req, res) => {
+    res.json({
+        message: 'Authenticated successfully',
+        user: res.locals.user,
+    });
 });
 
 export default router;
