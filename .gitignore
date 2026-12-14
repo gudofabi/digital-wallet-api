@@ -1,6 +1,33 @@
+# Dependencies
 node_modules/
+
+# Build output
 dist/
+
+# Environment variables
 .env
+.env.*
+!.env.example
+
+# Prisma generated client
+src/generated/prisma/
+
+# Testing
 coverage/
+
+# Logs
 *.log
+
+# Operating system
 .DS_Store
+Thumbs.db
+
+# IDE
+.idea/
+.vscode/
+
+# AI coding tools (personal configurations)
+.agents/
+.claude/
+.windsurf/
+skills-lock.json

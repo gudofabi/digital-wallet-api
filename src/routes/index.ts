@@ -1,13 +1,30 @@
 import { Router } from 'express';
+import { prisma } from '../database/prisma.js';
 
 const router = Router();
 
 router.get('/health', (req, res) => {
-    res.status(200).json({
+    res.json({
         status: 'ok',
-        message: 'PocketBank API is running',
-        timestamp: new Date().toISOString(),
     });
+});
+
+router.get('/ready', async (req, res) => {
+    try {
+        await prisma.$queryRaw`SELECT 1`;
+
+        res.json({
+            status: 'ok',
+            database: 'connected',
+        });
+    } catch (error) {
+        console.error(error);
+
+        res.status(503).json({
+            status: 'unavailable',
+            database: 'disconnected',
+        });
+    }
 });
 
 export default router;
