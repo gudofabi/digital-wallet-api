@@ -6,37 +6,76 @@ type CreateUserData = {
     passwordHash: string;
 };
 
+const publicUserSelect = {
+    id: true,
+    name: true,
+    email: true,
+    role: true,
+    status: true,
+    createdAt: true,
+    updatedAt: true,
+} as const;
+
 export class UserRepository {
-    /**
-     * Finds a user by their unique email address.
-     * @param email - The email address to look up.
-     * @returns The matching user, including their password hash, or null.
-     */
     async findByEmail(email: string) {
         return prisma.user.findUnique({
             where: { email },
         });
     }
 
-    /**
-     * Finds a user by their unique identifier.
-     * @param id - The user's database identifier.
-     * @returns The matching user, including their password hash, or null.
-     */
     async findById(id: string) {
         return prisma.user.findUnique({
             where: { id },
         });
     }
 
-    /**
-     * Creates a user with an already hashed password.
-     * @param data - The user's name, email address, and passwordHash.
-     * @returns The saved user record, including its generated fields.
-     */
     async create(data: CreateUserData) {
         return prisma.user.create({
             data,
+        });
+    }
+
+    async findPublicById(id: string) {
+        return prisma.user.findUnique({
+            where: { id },
+            select: publicUserSelect,
+        });
+    }
+
+    async findAll(skip: number, take: number) {
+        return prisma.user.findMany({
+            skip,
+            take,
+            select: publicUserSelect,
+            orderBy: [
+                { createdAt: 'desc' },
+                { id: 'desc' },
+            ],
+        });
+    }
+
+    async count() {
+        return prisma.user.count();
+    }
+
+    async updateProfile(id: string, name: string) {
+        return prisma.user.update({
+            where: { id },
+            data: { name },
+            select: publicUserSelect,
+        });
+    }
+
+    async updateCustomerStatus(
+        id: string,
+        status: 'ACTIVE' | 'INACTIVE'
+    ) {
+        return prisma.user.updateMany({
+            where: {
+                id,
+                role: 'CUSTOMER',
+            },
+            data: { status },
         });
     }
 }

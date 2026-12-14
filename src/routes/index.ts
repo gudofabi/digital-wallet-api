@@ -3,6 +3,7 @@ import { prisma } from '../database/prisma.js';
 
 import authRoutes from '../modules/auth/auth.routes.js';
 import { authMiddleware } from '../shared/middleware/auth.middleware.js';
+import userRoutes from '../modules/users/user.routes.js';
 
 const router = Router();
 
@@ -41,6 +42,7 @@ router.get('/ready', async (req, res) => {
 });
 
 router.use('/auth', authRoutes);
+router.use('/users', userRoutes);
 
 /**
  * Returns the authenticated user loaded by authMiddleware.
