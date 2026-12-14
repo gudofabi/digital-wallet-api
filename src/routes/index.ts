@@ -6,12 +6,22 @@ import { authMiddleware } from '../shared/middleware/auth.middleware.js';
 
 const router = Router();
 
+/**
+ * Reports that the HTTP application is responding.
+ * @param req - Incoming health-check request; no input is required.
+ * @param res - Response used to send the application's health status.
+ */
 router.get('/health', (req, res) => {
     res.json({
         status: 'ok',
     });
 });
 
+/**
+ * Checks database connectivity and returns 503 when the database is unavailable.
+ * @param req - Incoming readiness-check request; no input is required.
+ * @param res - Response used to send the database connectivity status.
+ */
 router.get('/ready', async (req, res) => {
     try {
         await prisma.$queryRaw`SELECT 1`;
@@ -32,6 +42,11 @@ router.get('/ready', async (req, res) => {
 
 router.use('/auth', authRoutes);
 
+/**
+ * Returns the authenticated user loaded by authMiddleware.
+ * @param req - Request authenticated using its Authorization Bearer token.
+ * @param res - Response containing the authenticated user in locals.user.
+ */
 router.get('/protected', authMiddleware, (req, res) => {
     res.json({
         message: 'Authenticated successfully',

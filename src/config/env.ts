@@ -1,5 +1,11 @@
 import 'dotenv/config';
 
+/**
+ * Reads a required environment variable and rejects missing or empty values.
+ * @param key - Name of the environment variable to read.
+ * @returns The nonempty environment variable value.
+ * @throws {Error} When the variable is missing or empty.
+ */
 function requireEnv(key: string): string {
     const value = process.env[key];
 

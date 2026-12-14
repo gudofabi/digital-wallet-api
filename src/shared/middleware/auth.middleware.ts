@@ -5,6 +5,12 @@ import { env } from '../../config/env.js';
 import { prisma } from '../../database/prisma.js';
 import { AppException } from '../exceptions/app.exception.js';
 
+/**
+ * Verifies a Bearer token and loads its active user into res.locals.user.
+ * @param req - Request with an Authorization header containing a Bearer token.
+ * @param res - Response whose locals receive the user's id, role, and status.
+ * @param next - Express callback continuing the request or forwarding an error.
+ */
 export async function authMiddleware(
     req: Request,
     res: Response,

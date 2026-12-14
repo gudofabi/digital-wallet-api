@@ -12,10 +12,20 @@ type UserRepositoryContract = Pick<
 >;
 
 export class AuthService {
+    /**
+     * Creates the authentication service with its user persistence dependency.
+     * @param userRepository - Repository providing email lookup and user creation.
+     */
     constructor(
         private readonly userRepository: UserRepositoryContract
     ) {}
 
+    /**
+     * Registers a user after checking email availability and hashing the password.
+     * @param data - Validated registration fields: name, email, and plain-text password.
+     * @returns The new user's id, name, email, and role.
+     * @throws {AppException} When the email address is already registered (409).
+     */
     async register(data: RegisterDTO) {
         const existingUser =
             await this.userRepository.findByEmail(data.email);
@@ -46,6 +56,12 @@ export class AuthService {
         };
     }
 
+    /**
+     * Verifies an active user's credentials and issues a 15-minute access token.
+     * @param data - Validated login fields: email and plain-text password.
+     * @returns The access token, token type, lifetime in seconds, and user details.
+     * @throws {AppException} When credentials are invalid or the user is inactive (401).
+     */
     async login(data: LoginDTO) {
         const user =
             await this.userRepository.findByEmail(data.email);
